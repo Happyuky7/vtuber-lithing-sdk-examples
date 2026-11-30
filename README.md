@@ -7,7 +7,7 @@
 **Ready-to-build plugins for Vtuber-Lithing. Copy one to start your own.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-06b6d4.svg)](LICENSE)
-[![SDK](https://img.shields.io/badge/SDK-1.0.0-06b6d4.svg)](https://github.com/Happyuky7/vtuber-lithing-sdk)
+[![SDK](https://img.shields.io/badge/SDK-1.1.0-06b6d4.svg)](https://github.com/Happyuky7/vtuber-lithing-sdk)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
 [**SDK**](https://github.com/Happyuky7/vtuber-lithing-sdk) · [**SDK docs**](https://vtuber-lithing.happyuky7.com/docs/sdk/getting-started) · [**The app**](https://github.com/Happyuky7/Vtuber-Lithing) · [**Extensions showcase**](https://vtuber-lithing.happyuky7.com/extensions) · [**Discord**](https://discord.gg/shbsVYdBpJ)
@@ -55,7 +55,7 @@ overrides:
 ## Make your own
 
 1. Copy an example folder and rename it.
-2. Give `manifest.json` a new unique `id` (for example `com.yourname.my-extension`), keep `sdkVersion` at the SDK version you build against, and request only the capabilities you use.
+2. Give `manifest.json` a new unique `id` (for example `com.yourname.my-extension`), keep `sdkVersion` at the oldest SDK version your plugin needs, and request only the capabilities you use. The examples say `1.0.0` because they use nothing newer, so they also run on Vtuber-Lithing 1.0.0; a plugin that plays VRM animations (SDK 1.1.0) declares `"sdkVersion": "1.1.0"`, or checks `sdkSatisfies(api.sdkVersion, '1.1.0')` before using them.
 3. Edit `src/` and the files in `locales/`.
 4. `pnpm package` picks up every folder with a `manifest.json`.
 
