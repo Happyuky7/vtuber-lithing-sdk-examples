@@ -7,7 +7,7 @@
 **Ready-to-build plugins for Vtuber-Lithing. Copy one to start your own.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-06b6d4.svg)](LICENSE)
-[![SDK](https://img.shields.io/badge/SDK-1.1.0-06b6d4.svg)](https://github.com/Happyuky7/vtuber-lithing-sdk)
+[![SDK](https://img.shields.io/badge/SDK-1.2.0--beta.1-06b6d4.svg)](https://github.com/Happyuky7/vtuber-lithing-sdk)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
 [**SDK**](https://github.com/Happyuky7/vtuber-lithing-sdk) · [**SDK docs**](https://vtuber-lithing.happyuky7.com/docs/sdk/getting-started) · [**The app**](https://github.com/Happyuky7/Vtuber-Lithing) · [**Extensions showcase**](https://vtuber-lithing.happyuky7.com/extensions) · [**Discord**](https://discord.gg/shbsVYdBpJ)
@@ -35,7 +35,8 @@ All of them are translated into English, Spanish, Portuguese, Japanese and Simpl
 pnpm install
 pnpm build              # every example → <example>/dist/index.js
 pnpm build stream-reactions   # just one
-pnpm package            # build and zip each one into artifacts/
+pnpm package            # build, zip each one into artifacts/ and check each ZIP
+pnpm validate           # check every example folder with the installer's rules (after pnpm build)
 pnpm typecheck
 ```
 
@@ -55,7 +56,9 @@ overrides:
 ## Make your own
 
 1. Copy an example folder and rename it.
-2. Give `manifest.json` a new unique `id` (for example `com.yourname.my-extension`), keep `sdkVersion` at the oldest SDK version your plugin needs, and request only the capabilities you use. The examples say `1.0.0` because they use nothing newer, so they also run on Vtuber-Lithing 1.0.0; a plugin that plays VRM animations (SDK 1.1.0) declares `"sdkVersion": "1.1.0"`, or checks `sdkSatisfies(api.sdkVersion, '1.1.0')` before using them.
+2. Give `manifest.json` a new unique `id` (for example `com.yourname.my-extension`), put your own `author`, `homepage` and `license` in place of the placeholders, and request only the capabilities you use. If you copy the folder out of this repository, point `$schema` at `./node_modules/vtuber-lithing-sdk/manifest.schema.json` so your editor keeps autocompleting the manifest.
+
+   The examples use **manifest format 1** (`"manifestVersion": 1`), which adds `author`, `homepage`, `license`, `icon`, `minAppVersion` and `permissions.reasons` (see [stage-controls](stage-controls/) for reasons) and needs `"sdkVersion": "1.2.0"`, so they install on Vtuber-Lithing 1.2.0 or newer (1.2.0-beta.1 for now: they use the SDK pre-release `v1.2.0-beta.1`, and this branch follows the betas until the stable 1.2.0). Their code uses nothing newer than SDK 1.0.0: to also run on Vtuber-Lithing 1.0 and 1.1, remove `manifestVersion` and the format 1 fields and set `sdkVersion` to the oldest SDK version your plugin needs (`1.0.0`, or `1.1.0` for VRM animations; or check `sdkSatisfies(api.sdkVersion, '1.1.0')` before using them). Details: [Manifest versions](https://github.com/Happyuky7/vtuber-lithing-sdk/blob/beta/docs/manifest.md#manifest-versions).
 3. Edit `src/` and the files in `locales/`.
 4. `pnpm package` picks up every folder with a `manifest.json`.
 

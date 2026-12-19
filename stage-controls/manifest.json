@@ -1,12 +1,25 @@
 {
+  "$schema": "../node_modules/vtuber-lithing-sdk/manifest.schema.json",
+  "manifestVersion": 1,
   "id": "example.stage-controls",
   "name": "Stage Controls",
   "version": "1.0.0",
   "type": "plugin",
-  "sdkVersion": "1.0.0",
+  "sdkVersion": "1.2.0",
   "description": "Expressions, a floating stage button, a global hotkey, a modal, mode events and a request to a device on the local network.",
+  "author": "Your Name",
+  "homepage": "https://example.com/stage-controls",
+  "license": "MIT",
   "entry": "dist/index.js",
   "locales": "locales",
   "capabilities": ["controls", "integration", "tracking", "expressions", "hotkeys", "overlay", "network"],
+  "permissions": {
+    "reasons": {
+      "expressions": "permissions.expressions",
+      "overlay": "permissions.overlay",
+      "hotkeys": "permissions.hotkeys",
+      "network": "permissions.network"
+    }
+  },
   "dependencies": []
 }

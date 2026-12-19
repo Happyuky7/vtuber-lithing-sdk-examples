@@ -22,5 +22,9 @@
   "modal.title": "Stage Controls",
   "modal.text": "This example shows the host-rendered APIs of the SDK.\n\n- The expression blends with tracking: the strongest wins.\n- The floating button and the hotkey are released when the extension stops.\n- Requests leave from the application, so CORS does not apply.",
   "modal.reset": "Clear saved settings",
-  "modal.close": "Close"
+  "modal.close": "Close",
+  "permissions.expressions": "Holds an expression on your avatar while you press the stage button.",
+  "permissions.overlay": "Shows a floating button and a dialog over the stage.",
+  "permissions.hotkeys": "Toggles the expression with Ctrl+Alt+H even when another window has focus.",
+  "permissions.network": "Sends a test request to a device on your local network."
 }

@@ -22,5 +22,9 @@
   "modal.title": "Controles de escena",
   "modal.text": "Este ejemplo muestra las API del SDK que dibuja la aplicación.\n\n- La expresión se combina con el tracking: gana la más intensa.\n- El botón flotante y el atajo se liberan cuando la extensión se detiene.\n- Las peticiones salen desde la aplicación, así que CORS no se aplica.",
   "modal.reset": "Borrar ajustes guardados",
-  "modal.close": "Cerrar"
+  "modal.close": "Cerrar",
+  "permissions.expressions": "Mantiene una expresión en tu avatar mientras usas el botón del escenario.",
+  "permissions.overlay": "Muestra un botón flotante y un diálogo sobre el escenario.",
+  "permissions.hotkeys": "Activa la expresión con Ctrl+Alt+H aunque otra ventana tenga el foco.",
+  "permissions.network": "Envía una petición de prueba a un dispositivo de tu red local."
 }

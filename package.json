@@ -8,13 +8,14 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "package": "node scripts/build.mjs && node scripts/package.mjs"
+    "package": "node scripts/build.mjs && node scripts/package.mjs",
+    "validate": "node scripts/validate.mjs"
   },
   "devDependencies": {
     "fflate": "^0.8.2",
     "typescript": "~5.7.3",
     "vite": "^6.2.2",
-    "vtuber-lithing-sdk": "github:Happyuky7/vtuber-lithing-sdk"
+    "vtuber-lithing-sdk": "github:Happyuky7/vtuber-lithing-sdk#v1.2.0-beta.1"
   },
   "license": "MIT",
   "author": "Happyuky7"

@@ -17,4 +17,4 @@ Put a `.glb`, or a `.gltf` with its referenced files, under `assets/` and change
 
 Build and package from the repository root with `pnpm package`; the ZIP is written to `artifacts/example.scene-tools-1.0.0.zip`.
 
-Requires Vtuber-Lithing 1.0.0 or newer. MIT licensed.
+Requires Vtuber-Lithing 1.2.0 or newer (SDK 1.2.0, manifest format 1). MIT licensed.

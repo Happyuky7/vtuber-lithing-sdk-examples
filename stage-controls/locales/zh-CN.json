@@ -22,5 +22,9 @@
   "modal.title": "舞台控制",
   "modal.text": "此示例展示由应用绘制的 SDK API。\n\n- 表情与追踪混合：取较强者。\n- 扩展停止时会释放悬浮按钮和快捷键。\n- 请求从应用发出，因此不受 CORS 限制。",
   "modal.reset": "清除保存的设置",
-  "modal.close": "关闭"
+  "modal.close": "关闭",
+  "permissions.expressions": "在你使用舞台按钮时让头像保持某个表情。",
+  "permissions.overlay": "在舞台上显示浮动按钮和对话框。",
+  "permissions.hotkeys": "即使其他窗口处于焦点，也可用 Ctrl+Alt+H 切换表情。",
+  "permissions.network": "向你本地网络中的设备发送测试请求。"
 }

@@ -15,7 +15,7 @@ Starter extension for Vtuber-Lithing that touches every everyday API.
 ## Files
 
 ```text
-manifest.json                 id example.basic-controls, capabilities and dependencies
+manifest.json                 id example.basic-controls, capabilities, dependencies, icon
 src/BasicControlsExtension.ts the extension
 src/index.ts                  exports `extension`
 locales/*.json                en (required), es, pt, ja, zh-CN
@@ -23,4 +23,4 @@ locales/*.json                en (required), es, pt, ja, zh-CN
 
 Build and package from the repository root with `pnpm package`; the ZIP is written to `artifacts/example.basic-controls-1.0.0.zip`.
 
-Requires Vtuber-Lithing 1.0.0 or newer. MIT licensed.
+Requires Vtuber-Lithing 1.2.0 or newer (SDK 1.2.0, manifest format 1). MIT licensed.

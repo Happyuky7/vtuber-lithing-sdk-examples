@@ -1,10 +1,14 @@
 // Zips every built example into artifacts/<id>-<version>.zip, ready for
 // Settings → Plugins → Install .zip extension. manifest.json sits at the root.
+// Each ZIP is then checked with the SDK's validator (the installer's rules).
+import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { zipSync } from 'fflate';
 import { listExamples, root } from './examples.mjs';
 
+const validator = join(dirname(createRequire(import.meta.url).resolve('vtuber-lithing-sdk/manifest.schema.json')), 'bin', 'vtuber-lithing-sdk.mjs');
 const included = ['manifest.json', 'dist', 'locales', 'assets', 'README.md'];
 const artifacts = join(root, 'artifacts');
 mkdirSync(artifacts, { recursive: true });
@@ -31,4 +35,5 @@ for (const example of listExamples()) {
   const output = join(artifacts, `${example.manifest.id}-${example.manifest.version}.zip`);
   writeFileSync(output, zipSync(files, { level: 9 }));
   console.log(`Packaged ${relative(root, output)} (${Object.keys(files).length} files)`);
+  execFileSync(process.execPath, [validator, 'validate', output], { stdio: 'inherit' });
 }
